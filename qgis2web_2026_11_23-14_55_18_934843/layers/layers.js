@@ -108,3 +108,51 @@ lyr_Tier22026_5.set('fieldLabels', {'district_id': 'no label', 'state': 'inline 
 lyr_Tier22026_5.on('precompose', function(evt) {
     evt.context.globalCompositeOperation = 'normal';
 });
+var format_zipcodesforcongressionalmaps_0 = new ol.format.GeoJSON();
+
+var features_zipcodesforcongressionalmaps_0 =
+    format_zipcodesforcongressionalmaps_0.readFeatures(
+        json_zipcodesforcongressionalmaps_0,
+        {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'}
+    );
+
+var jsonSource_zipcodesforcongressionalmaps_0 = new ol.source.Vector({
+    features: features_zipcodesforcongressionalmaps_0
+});
+
+var lyr_zipcodesforcongressionalmaps_0 = new ol.layer.Vector({
+    declutter: false,
+    source: jsonSource_zipcodesforcongressionalmaps_0,
+    style: style_zipcodesforcongressionalmaps_0,
+    popuplayertitle: 'Passed Resolutions',
+    interactive: true,
+    title: 'Passed Resolutions'
+});
+
+lyr_zipcodesforcongressionalmaps_0.setVisible(true);
+
+lyr_zipcodesforcongressionalmaps_0.set('fieldAliases', {
+    'Name': 'Municipality',
+    'State': 'State',
+    'Zip': 'ZIP Code',
+    'Resolution_Passed': 'Resolution Passed',
+    'Resolution_text': 'Resolution Text'
+});
+
+lyr_zipcodesforcongressionalmaps_0.set('fieldImages', {
+    'Name': 'TextEdit',
+    'State': 'TextEdit',
+    'Zip': 'TextEdit',
+    'Resolution_Passed': 'TextEdit',
+    'Resolution_text': 'TextEdit'
+});
+
+lyr_zipcodesforcongressionalmaps_0.set('fieldLabels', {
+    'Name': 'inline label - visible with data',
+    'State': 'inline label - visible with data',
+    'Zip': 'inline label - visible with data',
+    'Resolution_Passed': 'inline label - visible with data',
+    'Resolution_text': 'inline label - visible with data'
+});
+
+layersList.push(lyr_zipcodesforcongressionalmaps_0);
